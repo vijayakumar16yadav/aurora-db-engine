@@ -1,0 +1,4 @@
+rows,lookup_id,tree_levels,build_ms,index_median_ms,scan_median_ms,index_rows_examined,scan_rows_examined,results_equal
+10000,8700,4,11.52,0.03820,0.46030,1,10000,true
+100000,87000,4,75.39,0.05390,3.54080,1,100000,true
+1000000,870000,5,593.32,0.04290,21.96070,1,1000000,true

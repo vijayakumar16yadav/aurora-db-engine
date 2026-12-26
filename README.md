@@ -1,5 +1,7 @@
 # Aurora DB
 
+[Verification results · 22 checks passed](results/README.md) · [Benchmark data](results/benchmark.csv) · [SQL examples](examples.sql)
+
 Explore a relational database engine through an electronics lab inventory. Compare two access paths for the same query, make two transactions compete for a lock, and inspect what survives a restart.
 
 This educational project uses **Node.js 24**, its standard library and an optional C++20 SELECT executor. It implements the SQL parser, relational operators, primary index, transactions, write-ahead log and page cache directly. The browser client uses plain HTML, CSS and JavaScript. It is independent of Amazon Aurora.
