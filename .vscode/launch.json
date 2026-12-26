@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [{
+    "name": "Aurora DB | Open workbench",
+    "type": "node",
+    "request": "launch",
+    "program": "${workspaceFolder}/server.mjs",
+    "cwd": "${workspaceFolder}",
+    "console": "internalConsole",
+    "skipFiles": ["<node_internals>/**"],
+    "serverReadyAction": {
+      "pattern": "Aurora DB is ready at (http://127[.]0[.]0[.]1:4317)",
+      "uriFormat": "%s",
+      "action": "openExternally"
+    }
+  }]
+}

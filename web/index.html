@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurora DB · SQL workbench</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="brand"><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path fill="#77e4ca" d="M1 27 14 3h5L6 27z"/><path fill="#9ab7ff" d="M12 27 21 10l10 17h-6l-4-7-4 7z"/></svg>Aurora <b>DB</b></div><span class="sep"></span><span>SQL workbench</span><div class="grow"></div><span id="online">Connecting</span><button id="guide">Quick guide</button></header>
+<main>
+<aside>
+<div class="cap">Explorer</div><h3>Lab inventory</h3>
+<div id="tables"></div>
+<div class="cap">Query examples</div>
+<div id="samples"></div>
+<div class="cap">Storage</div><div id="storage"></div>
+<button data-sql="CHECKPOINT;">Save checkpoint</button>
+</aside>
+<section class="center">
+<div class="panel">
+<div class="bar"><strong>Query editor</strong><div class="grow"></div><small>Session</small><div class="switch"><button id="a" class="active">A</button><button id="b">B</button></div></div>
+<div class="edit"><pre id="numbers"></pre><textarea aria-label="SQL editor" id="sql" wrap="off" spellcheck="false">SELECT id, name, category, stock
+FROM parts
+WHERE id = 8;</textarea></div>
+<div class="bar foot"><button id="run" class="primary">▶　Run SQL</button><small>Ctrl + Enter</small><div class="grow"></div><label><input type="checkbox" id="scan"> Force scan</label></div>
+</div>
+<div class="panel results">
+<nav><button class="tab active" data-tab="result">Results</button><button class="tab" data-tab="plan">Query plan</button><button class="tab" data-tab="bench">Benchmark</button><button class="tab" data-tab="history">Replay</button></nav>
+<div id="notice" role="status"></div>
+<div id="result" class="pane"></div>
+<div id="plan" class="pane" hidden></div>
+<div id="bench" class="pane" hidden>
+<h2>Index vs. full scan</h2><p>Measure the same primary key query on a temporary table. Seven warm runs per plan, median time.</p>
+<div class="line"><select id="size" aria-label="Benchmark size"><option value="10000">10,000 rows</option><option value="100000" selected>100,000 rows</option><option value="1000000">1,000,000 rows</option></select><button id="measure" class="primary">Run benchmark</button></div><div id="timing"></div>
+</div>
+<div id="history" class="pane" hidden><h2>Session replay</h2><p>Review a recorded result without executing SQL again. History lasts until refresh.</p><div id="past"></div></div>
+</div>
+</section>
+<aside class="right">
+<div class="cap">Transactions</div><div id="locks"></div>
+<div class="line controls"><button data-sql="BEGIN;">Begin</button><button data-sql="COMMIT;">Commit</button><button data-sql="ROLLBACK;">Rollback</button></div>
+<div class="cap">Activity log</div><div id="events"></div>
+</aside>
+</main>
+<dialog id="dialog"><button id="close">Close</button><h2>Explore the engine</h2>
+<h3>1　Trace an index lookup</h3><p>Run the first query. Open Query plan to follow the B+ tree. Enable Force scan and run again. Compare rows examined.</p>
+<h3>2　Undo a change</h3><p>Click Begin. Run the Update stock example and then Key lookup. Click Rollback and repeat the lookup to see the earlier value.</p>
+<h3>3　Create a deadlock</h3><p>Begin in A and read parts. Begin in B and read orders. In A, read orders to wait for B. In B, read parts. The engine aborts B to break the cycle. Retry in A and roll back. Both sessions share one local database.</p>
+<h3>4　See journal recovery</h3><p>Save a checkpoint. Commit an update, then restart the server and refresh. Look for the replayed commit count under Storage. An open draft is discarded on restart.</p>
+<p>Use one SQL statement per run. The editor shows up to 500 result rows. Select a table to load its query.</p></dialog>
+</body></html>
