@@ -117,14 +117,14 @@ The engine suite uses disposable folders and covers tree splits, failed writes, 
 
 ## Optional C++20 executor
 
-Install a working GCC 12+ or Clang 15+ compiler on PATH, or set CXX to cl inside a Visual Studio developer terminal. The default workbench requires no compiler.
+Use GCC 12+ on PATH, set CXX to clang++ or set CXX to cl inside a Visual Studio developer terminal. On x64 Windows the build can also use standalone Clang and LLD. Set AURORA_LLVM to the folder containing clang.exe and lld.exe, or use the automatically detected MATLAB R2026b installation. This route generates a local import library for the Windows C runtime. The default JavaScript workbench requires no compiler.
 
 ```sh
 node scripts/build-native.mjs
 node --test test/native.test.mjs
 ```
 
-After a successful build, stop the existing server. In PowerShell set `$env:AURORA_NATIVE = "1"` and launch `node server.mjs`. Remove the variable for the standard engine. The C++ process consumes statement snapshots via standard input, filters, joins with an ordered multimap, sorts and limits matching row IDs. Node retains parsing, access paths, projection, transactions and storage. This optional executor incurs process startup and serialization costs. The benchmark always uses JavaScript. The [CI workflow](.github/workflows/engine.yml) builds and checks both implementations on Ubuntu when GitHub Actions is available.
+After a successful build, refresh the workbench and choose **C++20** beside Query editor. The C++ process receives a statement snapshot on standard input, filters, joins through a sorted key index, sorts and limits matching row IDs. Node retains parsing, access paths, final projection, transactions and storage. The native input limit is 32 MiB of encoded text per request and four million cells per relation. Process startup and serialization are included in the displayed native query time. The benchmark always uses JavaScript. The [CI workflow](.github/workflows/engine.yml) builds and checks both implementations on Ubuntu when GitHub Actions is available.
 
 ## Further work
 

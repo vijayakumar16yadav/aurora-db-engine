@@ -96,6 +96,7 @@ function render(result){
   if(result.io && result.rows) add(plan,'p',result.io.reads+' file page reads · '+result.io.hits+' cache hits')
   if (result.rows) {
     const stats=add(grid,'div',null,'metric')
+    add(stats,'strong',result.executor)
     for (const text of [result.rows.length+' shown',result.total+' matched',result.scanned+' examined',result.ms.toFixed(3)+' ms',result.plan[0]]) add(stats,'span',text)
     const table=add(grid,'table'), head=add(add(table,'thead'),'tr')
     result.fields.forEach(field=>add(head,'th',field))
@@ -174,9 +175,10 @@ async function request(payload) {
   $('run').disabled=$('measure').disabled=true
   notice(payload.size?'Building a temporary table…':'')
   try {
-    const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:session,...payload})})
+    const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:session,native:$('executor').value==='cpp',...payload})})
     if (!response.ok) throw Error('HTTP '+response.status)
     const data=await response.json()
+    $('cpp').disabled=!data.nativeAvailable
     $('online').textContent='●  Local'
     $('online').className='ok'
     showState(data.state)

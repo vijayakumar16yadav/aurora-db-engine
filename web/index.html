@@ -19,7 +19,7 @@
 </aside>
 <section class="center">
 <div class="panel">
-<div class="bar"><strong>Query editor</strong><div class="grow"></div><small>Session</small><div class="switch"><button id="a" class="active">A</button><button id="b">B</button></div></div>
+<div class="bar"><strong>Query editor</strong><div class="grow"></div><select id="executor" aria-label="SELECT executor"><option value="js">JavaScript</option><option id="cpp" value="cpp" disabled>C++20</option></select><small>Session</small><div class="switch"><button id="a" class="active">A</button><button id="b">B</button></div></div>
 <div class="edit"><pre id="numbers"></pre><textarea aria-label="SQL editor" id="sql" wrap="off" spellcheck="false">SELECT id, name, category, stock
 FROM parts
 WHERE id = 8;</textarea></div>
@@ -31,7 +31,7 @@ WHERE id = 8;</textarea></div>
 <div id="result" class="pane"></div>
 <div id="plan" class="pane" hidden></div>
 <div id="bench" class="pane" hidden>
-<h2>Index vs. full scan</h2><p>Measure the same primary key query on a temporary table. Seven warm runs per plan, median time.</p>
+<h2>Index vs. full scan</h2><p>Compare JavaScript access paths on a temporary table. Seven warm runs per plan, median time.</p>
 <div class="line"><select id="size" aria-label="Benchmark size"><option value="10000">10,000 rows</option><option value="100000" selected>100,000 rows</option><option value="1000000">1,000,000 rows</option></select><button id="measure" class="primary">Run benchmark</button></div><div id="timing"></div>
 </div>
 <div id="history" class="pane" hidden><h2>Session replay</h2><p>Review a recorded result without executing SQL again. History lasts until refresh.</p><div id="past"></div></div>

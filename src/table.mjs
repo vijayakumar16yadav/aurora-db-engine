@@ -89,7 +89,7 @@ export class Table {
         cols.push(right.columns[i])
       }
       probe=!forceScan && rightKey===0 && decision.estimate*2 < right.rows.length
-      plan.push(native?'Ordered multimap join':probe?'Index nested loop':'Hash join')
+      plan.push(native?'Sorted index join':probe?'Index nested loop':'Hash join')
     }
     function resolve(field) {
       const i = cols.findIndex(c=>c.field===field)

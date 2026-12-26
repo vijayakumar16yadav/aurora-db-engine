@@ -71,7 +71,7 @@ export class Database {
   }
   // Two teaching sessions use strict exclusive table locks. A blocked statement
   // requires an explicit retry so it cannot silently modify data later.
-  run(id,sql,scan=false) {
+  run(id,sql,scan=false,native=process.env.AURORA_NATIVE==='1') {
     if (this.journal.failed) throw Error('Restart the engine to resolve a journal error')
     const q = parse(sql)
     const active = this.sessions.get(id)
@@ -112,7 +112,8 @@ export class Database {
     if (q.kind==='select') {
       const pool=this.journal.pool
       const before=pool?.stats()
-      const result=this.view(tx,q.table).select(q,scan,q.join?this.view(tx,q.join):null,process.env.AURORA_NATIVE==='1')
+      const result=this.view(tx,q.table).select(q,scan,q.join?this.view(tx,q.join):null,native)
+      result.executor=native?'C++20':'JavaScript'
       if (pool) result.io={reads:pool.reads-before.reads,hits:pool.hits-before.hits}
       return done(result)
     }

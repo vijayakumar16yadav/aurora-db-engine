@@ -1,7 +1,7 @@
 {
   "name": "aurora-db-engine",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Local relational database workbench with B+ tree, lock manager and journal recovery",
   "engines": {"node": ">=22.15.0"},
   "scripts": { "start": "node server.mjs", "test": "node --test --test-isolation=none test/engine.test.mjs", "benchmark":"node scripts/measure.mjs" }

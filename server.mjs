@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {Worker} from 'node:worker_threads'
 import {Database} from './src/database.mjs'
+import {nativeAvailable} from './src/native.mjs'
 
 const address = '127.0.0.1:4317'
 const files = new Map([['/',['index.html','text/html']],['/style.css',['style.css','text/css']],['/app.js',['app.js','text/javascript']]])
@@ -31,7 +32,7 @@ const server=http.createServer(async(req,res)=>{
   let id='A'
   function reply(data) {
     res.setHeader('Content-Type','application/json; charset=utf-8')
-    res.end(JSON.stringify({...data,state:db.state(id)}))
+    res.end(JSON.stringify({...data,nativeAvailable:nativeAvailable(),state:db.state(id)}))
   }
   try {
     if(req.method==='GET' && files.has(req.url)){
@@ -54,7 +55,7 @@ const server=http.createServer(async(req,res)=>{
     const input=JSON.parse(body)
     id=input.id==='B'?'B':'A'
     if (input.size) return reply({bench:await benchmark(input.size)})
-    if (input.sql) return reply({result:db.run(id,String(input.sql),input.scan===true)})
+    if (input.sql) return reply({result:db.run(id,String(input.sql),input.scan===true,input.native===true)})
     reply({})
   } catch (error) {reply({error:error.message})}
 })
